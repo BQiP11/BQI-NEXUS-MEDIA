@@ -1,0 +1,6 @@
+{
+  "name": "BQI NEXUS MEDIA",
+  "description": "Autonomous AI Media Corporation — 3D Command Center for Douyin trend intelligence, Vietnamese localization & voice synthesis, dual 16:9/9:16 FFmpeg production, QA, compliance, and YouTube publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

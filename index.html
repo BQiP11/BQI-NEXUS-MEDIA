@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BQI NEXUS MEDIA — Hệ Thống Truyền Thông AI Tự Hành</title>
+    <meta name="description" content="Hệ Thống Truyền Thông AI Tự Hành — Trung tâm điều hành 3D theo dõi xu hướng Douyin, dịch thuật và thuyết minh tiếng Việt, dựng song song 16:9 và 9:16, kiểm định QA và xuất bản YouTube." />
+    <meta property="og:title" content="BQI NEXUS MEDIA — Hệ Thống Truyền Thông AI Tự Hành" />
+    <meta property="og:description" content="Hệ Thống Truyền Thông AI Tự Hành — Trung tâm điều hành 3D theo dõi xu hướng Douyin, dịch thuật và thuyết minh tiếng Việt, dựng song song 16:9 và 9:16, kiểm định QA và xuất bản YouTube." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050811] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100" style="background-color:#050811;color:#e2e8f0;margin:0;min-height:100vh;">
+    <div id="root">
+      <div id="bqi-boot-fallback" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background-color:#050811;color:#cbd5e1;font-family:'DM Sans',system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box;">
+        <div style="max-width:440px;width:100%;text-align:center;">
+          <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em;color:#ffffff;margin-bottom:8px;">BQI NEXUS MEDIA</div>
+          <div id="bqi-boot-message" style="font-size:13px;color:#94a3b8;line-height:1.6;">Đang khởi động giao diện hệ thống...</div>
+          <pre id="bqi-boot-error" style="display:none;margin-top:16px;padding:12px;border-radius:10px;background:rgba(127,29,29,0.28);border:1px solid rgba(248,113,113,0.4);color:#fecaca;font-size:12px;text-align:left;white-space:pre-wrap;word-break:break-word;"></pre>
+          <button id="bqi-boot-reload" type="button" onclick="window.location.reload()" style="display:none;margin-top:16px;padding:10px 18px;border-radius:8px;border:none;background:#06b6d4;color:#020617;font-size:13px;font-weight:600;cursor:pointer;">Tải lại ứng dụng</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function showBootError(msg) {
+          var box = document.getElementById('bqi-boot-fallback');
+          if (!box) return;
+          var label = document.getElementById('bqi-boot-message');
+          var errEl = document.getElementById('bqi-boot-error');
+          var btn = document.getElementById('bqi-boot-reload');
+          if (label) label.textContent = 'Không thể khởi tạo giao diện. Vui lòng thử tải lại trang.';
+          if (errEl && msg) {
+            errEl.textContent = String(msg).slice(0, 500);
+            errEl.style.display = 'block';
+          }
+          if (btn) btn.style.display = 'inline-block';
+        }
+        window.addEventListener('error', function (e) {
+          if (document.getElementById('bqi-boot-fallback')) {
+            showBootError((e && (e.message || (e.error && e.error.message))) || 'Lỗi tải tài nguyên ứng dụng.');
+          }
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (document.getElementById('bqi-boot-fallback')) {
+            var r = e && e.reason;
+            showBootError((r && (r.message || String(r))) || 'Lỗi kết nối hoặc khởi tạo bất đồng bộ.');
+          }
+        });
+        window.setTimeout(function () {
+          if (document.getElementById('bqi-boot-fallback')) {
+            var btn = document.getElementById('bqi-boot-reload');
+            var label = document.getElementById('bqi-boot-message');
+            if (label) label.textContent = 'Quá trình tải đang lâu hơn bình thường. Bạn có thể bấm tải lại nếu kết nối mạng bị gián đoạn.';
+            if (btn) btn.style.display = 'inline-block';
+          }
+        }, 12000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

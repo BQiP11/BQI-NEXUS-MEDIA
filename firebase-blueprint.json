@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile and workspace role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["operator", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "DouyinTrend": {
+      "title": "DouyinTrend",
+      "description": "Douyin 7-day trend intelligence record evaluated for Vietnamese youth audience.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "douyinId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "creator": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "durationSec": { "type": "integer" },
+        "views": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "comments": { "type": "integer" },
+        "shares": { "type": "integer" },
+        "growthRatePct": { "type": "number" },
+        "vnYouthScore": { "type": "number" },
+        "potentialScore": { "type": "number" },
+        "filterStatus": { "type": "string", "enum": ["approved", "rejected", "pending"] },
+        "filterReason": { "type": "string", "maxLength": 500 },
+        "dataCompleteness": { "type": "string", "enum": ["complete", "partial_history", "sample_dataset"] },
+        "sourceOrigin": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "douyinId", "title", "creator", "category", "durationSec",
+        "views", "likes", "comments", "shares", "growthRatePct", "vnYouthScore",
+        "potentialScore", "filterStatus", "filterReason", "dataCompleteness",
+        "sourceOrigin", "createdAt", "updatedAt"
+      ]
+    },
+    "RightsRecord": {
+      "title": "RightsRecord",
+      "description": "Source licensing and digital media compliance verification record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceTitle": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "sourceUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "licenseType": { "type": "string", "enum": ["explicit_license", "creative_commons", "original_partner", "unverified"] },
+        "licenseProofRef": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "audioClearance": { "type": "string", "enum": ["purge_required_verified", "cleared", "blocked"] },
+        "policyRisk": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["approved", "pending", "revoked"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "sourceTitle", "sourceUrl", "providerName", "licenseType",
+        "licenseProofRef", "audioClearance", "policyRisk", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ProductionProject": {
+      "title": "ProductionProject",
+      "description": "Autonomous production entity generating independent 16:9 Long Video and 9:16 YouTube Short.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trendId": { "type": "string", "maxLength": 128 },
+        "rightId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "vnTitle": { "type": "string", "maxLength": 240 },
+        "sourceTranscriptZh": { "type": "string", "maxLength": 8000 },
+        "vnLongScript": { "type": "string", "maxLength": 12000 },
+        "vnShortScript": { "type": "string", "maxLength": 6000 },
+        "hookText": { "type": "string", "maxLength": 600 },
+        "voiceProfile": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued", "analyzing", "scripting", "voicing", "rendering",
+            "qa_review", "compliance_check", "ready_to_publish", "scheduled",
+            "published", "needs_intervention"
+          ]
+        },
+        "longVideoUrl": { "type": "string", "maxLength": 500 },
+        "shortVideoUrl": { "type": "string", "maxLength": 500 },
+        "qaPassed": { "type": "boolean" },
+        "originalAudioPurged": { "type": "boolean" },
+        "estimatedCostUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "title", "voiceProfile", "status", "qaPassed",
+        "originalAudioPurged", "estimatedCostUsd", "createdAt", "updatedAt"
+      ]
+    },
+    "PipelineJob": {
+      "title": "PipelineJob",
+      "description": "Durable autonomous workflow step execution record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["queued", "running", "completed", "retrying", "failed", "needs_intervention"] },
+        "retryCount": { "type": "integer" },
+        "errorCode": { "type": "string", "maxLength": 80 },
+        "errorDescription": { "type": "string", "maxLength": 500 },
+        "inputSummary": { "type": "string", "maxLength": 1000 },
+        "outputSummary": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "projectId", "stage", "agentName", "status", "retryCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "PublishSchedule": {
+      "title": "PublishSchedule",
+      "description": "YouTube autonomous publishing schedule entry for Long Video or Short.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "format": { "type": "string", "enum": ["long", "short"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "hashtags": { "type": "string", "maxLength": 500 },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "scheduledAtIso": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["queued", "uploading", "scheduled", "published", "quota_paused", "failed"] },
+        "youtubeVideoId": { "type": "string", "maxLength": 64 },
+        "youtubeUrl": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "projectId", "format", "title", "scheduledAtIso", "timezone",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "PerformanceReport": {
+      "title": "PerformanceReport",
+      "description": "Post-publishing YouTube analytics and performance report.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "douyinSource": { "type": "string", "maxLength": 240 },
+        "producedAt": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "youtubeVideoId": { "type": "string", "maxLength": 64 },
+        "youtubeUrl": { "type": "string", "maxLength": 240 },
+        "durationSec": { "type": "integer" },
+        "format": { "type": "string", "enum": ["long", "short"] },
+        "voiceProfile": { "type": "string", "maxLength": 80 },
+        "processingStatus": { "type": "string", "maxLength": 80 },
+        "dataStatus": { "type": "string", "enum": ["live_youtube", "awaiting_youtube_data"] },
+        "views": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "comments": { "type": "integer" },
+        "shares": { "type": "integer" },
+        "estimatedCostUsd": { "type": "number" },
+        "performanceVerdict": { "type": "string", "maxLength": 500 },
+        "nextContentRecommendation": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "projectId", "title", "format", "processingStatus",
+        "dataStatus", "estimatedCostUsd", "createdAt", "updatedAt"
+      ]
+    },
+    "WorkspaceSetting": {
+      "title": "WorkspaceSetting",
+      "description": "Autonomous scheduling, voice, budget, and Douyin adapter configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "autoPipelineEnabled": { "type": "boolean" },
+        "dailyLongCount": { "type": "integer" },
+        "dailyShortCount": { "type": "integer" },
+        "longPublishHour": { "type": "integer" },
+        "shortPublishHour": { "type": "integer" },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "monthlyBudgetUsd": { "type": "number" },
+        "defaultVoiceProfile": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "douyinMode": { "type": "string", "enum": ["official_partner_api", "manual_licensed_ingest"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "autoPipelineEnabled", "dailyLongCount", "dailyShortCount",
+        "longPublishHour", "shortPublishHour", "timezone", "monthlyBudgetUsd",
+        "defaultVoiceProfile", "douyinMode", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Operator accounts and workspace roles."
+    },
+    "/trends/{trendId}": {
+      "schema": { "$ref": "#/entities/DouyinTrend" },
+      "description": "Douyin 7-day trend intelligence and context-filter assessments."
+    },
+    "/rights/{rightId}": {
+      "schema": { "$ref": "#/entities/RightsRecord" },
+      "description": "Licensed source clearance and digital media compliance certificates."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProductionProject" },
+      "description": "Video localization and dual 16:9 / 9:16 production projects."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/PipelineJob" },
+      "description": "Autonomous workflow job tracking and retry state."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/PublishSchedule" },
+      "description": "YouTube autonomous publishing calendar slots."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PerformanceReport" },
+      "description": "Post-publishing YouTube analytics and ROI reports."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSetting" },
+      "description": "Per-operator autonomous scheduling and resource budget preferences."
+    }
+  }
+}
